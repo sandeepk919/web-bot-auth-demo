@@ -1,0 +1,16 @@
+
+> web-bot-auth-demo@1.0.0 test
+> node src/test.mjs
+
+PASS browser lab HTML route
+PASS valid -> 200 Demo catalog: Dell laptop $899
+PASS forged -> 401 Signature verification failed
+PASS tampered -> 401 Signature verification failed
+PASS expired -> 401 Invalid signature lifetime
+PASS replay -> 409 Replay detected
+PASS unknown -> 403 Unknown agent directory
+PASS unsigned -> 401 Missing or duplicate signature field
+PASS checkout -> 403 Verified agent; separate user purchase authorization required
+PASS wrongkey -> 401 Verification failed
+PASS invalid scenario route
+11 checks passed (9 security scenarios + 2 interface checks).

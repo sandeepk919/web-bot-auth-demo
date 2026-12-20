@@ -1,0 +1,16 @@
+digraph G {
+graph [rankdir=LR,bgcolor="#f6f8fc",pad=.35,label="Local Web Bot Auth lab | Real HTTP and Ed25519",labelloc=t,fontname="Arial Bold",fontsize=26,dpi=160]
+node [shape=box,style="rounded,filled",fillcolor="#e1edfa",color="#3973a5",fontname=Arial,fontsize=16,margin=".22,.17"]
+edge [fontname=Arial,fontsize=12,color="#48617a"]
+u [label="Browser test UI\nlocalhost:8787"]
+a [label="Node agent signer\nEphemeral Ed25519 keys"]
+m [label="Merchant verifier\nlocalhost:8788"]
+d [label="Key directory\nlocalhost:8789",fillcolor="#fff0d2",color="#ad773a"]
+p [label="Policy decision\nCatalog or deny checkout",fillcolor="#d9f4e5",color="#24845d"]
+c [label="In-memory key cache\n+ nonce store",fillcolor="#e8e3f8",color="#705ca3"]
+u->a [label="scenario"]
+a->m [label="signed HTTP"]
+m->d [label="GET public JWK",dir=both]
+m->c [dir=both]
+m->p
+}

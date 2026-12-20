@@ -1,0 +1,15 @@
+digraph G {
+graph [bgcolor="#102039",pad=.45,rankdir=LR,nodesep=.75,ranksep=.35,label=<<FONT COLOR="white" POINT-SIZE="27"><B>Anyone can claim to be ChatGPT.</B></FONT><BR/><FONT COLOR="#b8ccdf" POINT-SIZE="18">Can your merchant verify the signature?</FONT>>,labelloc=t,fontname="Arial",dpi=160]
+node [shape=box,style="rounded,filled",fontname="Arial",fontsize=18,margin=".30,.23",penwidth=2]
+edge [fontname="Arial",fontsize=13,penwidth=2,arrowsize=.8]
+g [label=<<B>Genuine AI agent</B><BR/>Signs with trusted key>,fillcolor="#d8f5ea",color="#35c99e",fontcolor="#123d37"]
+f [label=<<B>Impersonating bot</B><BR/>Same identity claim<BR/>Wrong signing key>,fillcolor="#ffe8dc",color="#f18a62",fontcolor="#592f26"]
+v [label=<<B>Merchant edge</B><BR/>Verify against<BR/>trusted public key>,fillcolor="#e1ecff",color="#6aa6f0",fontcolor="#183459"]
+a [label=<<B>VERIFIED</B><BR/>Apply risk policy>,fillcolor="#d8f5ea",color="#35c99e",fontcolor="#123d37"]
+b [label=<<B>REJECTED</B><BR/>Invalid signature>,fillcolor="#ffe8dc",color="#f18a62",fontcolor="#592f26"]
+{rank=same;g;f}{rank=same;a;b}
+g->v [color="#35c99e",fontcolor="#d8f5ea"]
+f->v [color="#f18a62",fontcolor="#ffe8dc"]
+v->a [color="#35c99e"]
+v->b [color="#f18a62"]
+}
